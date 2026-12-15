@@ -1,0 +1,20 @@
+Python 3.12.16 (CPython, Linux x86_64)
+AST: stdlib only [ast, collections, functools, itertools, pathlib, platform, sys, time]; 2 local modules; no floating-point syntax or calls
+Module / case     States  Check        Result
+C5/K=8               170  140/140 (100%) min splits=2
+C5/K=9               450  410/410 (100%) min splits=4
+verify_c5_layouts: 0.486783079 s
+C9/K=5                 2  agree        support=0; solutions=0
+C9/K=6                12  agree        support=0; solutions=0
+C9/K=7              2548  agree        support=3; solutions=0
+C9/K=8              1950  agree        support=0; solutions=0
+C9/K=9              5838  agree        support=0; solutions=0
+P10/K=5                2  agree        support=0; solutions=0
+P10/K=6               12  agree        support=0; solutions=0
+P10/K=7             6914  agree        support=9; solutions=3
+P10/K=8             1976  agree        support=0; solutions=0
+P10/K=9             5862  agree        support=0; solutions=0
+verify_long_odd_cycles: 1.815381997 s
+P10/K=7 witness (omission masks): (112, 14, 97, 28, 67, 44, 82, 41, 70, 25)
+P10/K=7 witness (integer Gale rows): ((7, 0), (-8, -8), (-10, -60), (17, 85), (-9, -36), (-10, -20), (13, 39))
+PASS: both paper certificates verified in 2.319621839 s total

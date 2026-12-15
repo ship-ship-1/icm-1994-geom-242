@@ -1,0 +1,1005 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.12in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Kalai's cascade conjecture for n=d+4 and two n=d+5 cases},
+  pdfauthor={},
+  pdfcreator={LaTeX},
+  pdfproducer={pdfTeX}
+}
+\usepackage{booktabs,float}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ri}{\operatorname{relint}}
+\newcommand{\one}{\mathbf 1}
+\title{Kalai's cascade conjecture for \texorpdfstring{$n=d+4$ in every dimension $d\ge1$ (without computation) and for $(d,n)=(3,8),(4,9)$ (computer-assisted)}{n=d+4 in every dimension d>=1 (without computation) and for (d,n)=(3,8),(4,9) (computer-assisted)}}
+\author{}
+\date{December 2026\thanks{This unrefereed draft was prepared with substantial AI assistance; its mathematical arguments have not yet been independently verified by human domain experts.}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Kalai's cascade inequality for $n=d+4$ affinely spanning
+points in every dimension $d\ge1$, without computation. We also prove
+it for the two $n=d+5$ cases $(d,n)=(3,8),(4,9)$ using two exact finite
+certificates. The arguments allow repeated point positions and require
+no general-position hypothesis. They combine a graph on disjoint
+barycentric supports with a direct open-star form of the
+Borsuk--Ulam argument. In the four-dimensional dual graph analysis,
+a Gale-diagram argument gives three-colorability in the absence of a
+four-clique; the odd-cycle analysis uses a rank obstruction and two
+reproducible finite checks. We do not prove the general $n=d+5$ case.
+\end{abstract}
+
+\section{Introduction and statement}
+For a labelled configuration $S=(p_i)_{i=1}^n$ spanning $\R^d$
+affinely, let $T_r(S)$ be the union of the intersections
+$\bigcap_{j=1}^r\conv\{p_i:i\in I_j\}$ over pairwise disjoint
+nonempty label sets $I_1,\ldots,I_r$. Unused labels can be assigned to
+the parts, so requiring partitions gives the same set.
+Write $t_r=\dim T_r$, meaning the maximum affine dimension of an
+intersection in this finite union, and put $t_r=-1$ if $T_r$ is empty.
+The sets are nested; in particular $t_1=d$. A common triangulation of
+the finitely many polytopes shows that this dimension agrees with the
+dimension of the resulting polyhedron. Kalai's cascade conjecture (catalogued as ICM problem
+\texttt{1994-geom-242}) asks for
+\begin{equation}\label{eq:cascade}
+ \sum_{r=1}^n (t_r+1)\ge n.
+\end{equation}
+For background on intersection patterns see Kalai~\cite{kalai1984};
+for the cascade formulation and its relation to Tverberg's
+theorem~\cite{tverberg1966}, see \cite{baranykalai,soberon}.
+Sober\'on studies antipodal
+fibres of the Radon map and proves the zero-dimensional Radon case in
+greater generality \cite{soberon}. We give the finite-fibre-dimension
+arguments needed here directly.
+
+\begin{theorem}\label{thm:main}
+Inequality \eqref{eq:cascade} holds for every $d\ge1$ with $n=d+4$,
+without computation. It holds also for $(d,n)=(3,8)$ and $(4,9)$
+by an exact computer-assisted proof. Both assertions allow different
+labels to occupy the same point.
+\end{theorem}
+
+The latter assertion concerns only these two cases on the $n=d+5$
+frontier, not the general $n=d+5$ problem. Our two computational inputs
+are the finite checks in Sections~\ref{sec:c5} and \ref{sec:long};
+Section~\ref{sec:repro} identifies their exact scope and files.
+Sections~\ref{sec:fibres}--\ref{sec:small} provide the structural
+and low-dimensional arguments. The final proof is in
+Section~\ref{sec:assembly}.
+
+\section{Fibres of the Radon map}\label{sec:fibres}
+Put $D=[(1,p_i)]_{i=1}^n$, a matrix of column vectors, and let
+$m=n-d-1=\dim\ker D$. Choose an $n\times m$ matrix $B$ whose
+columns are a basis of $\ker D$, with row vectors $b_i$. For
+$\beta\in\ker D$ of Euclidean norm one, the vectors
+\[
+ \lambda_i^+=\frac{\max(\beta_i,0)}{\sum_j\max(\beta_j,0)},\qquad
+ \lambda_i^-=\frac{\max(-\beta_i,0)}{\sum_j\max(-\beta_j,0)}
+\]
+satisfy $D\lambda^+=D\lambda^-$; both denominators are positive
+and equal. The common point defines a continuous even surjection
+$f:S^{m-1}\to T_2$. Indeed every pair of normalized representations
+with disjoint supports gives the unit vector in the direction of their
+difference. Thus the fibre over $x$ identifies continuously and
+equivariantly with the ordered pairs of disjoint-support points of
+\[
+ P_x=\{\lambda\in\R^n:\lambda\ge0,\ D\lambda=(1,x)\},
+\]
+where the involution swaps the pair. This polytope has dimension at
+most $m$. Define $G_x$ on its vertices, joining two when their positive
+coordinate supports are disjoint. Any representation contains the
+support of a vertex, obtained by taking a vertex of the face formed
+by fixing its zero coordinates. Consequently, for $r\ge2$, $x\in T_r$
+if and only if $G_x$ contains an $r$-clique.
+
+\begin{lemma}[Local maps]\label{lem:local}
+A $k$-coloring of $G_x$, for $k\ge2$, gives a continuous odd map from
+$f^{-1}(U)$ to $S^{k-2}$ for some relatively open neighborhood $U$ of
+$x$ in $T_2$.
+\end{lemma}
+\begin{proof}
+For every nonempty face of $P_x$, choose one vertex of the face.
+On the barycentric subdivision of $P_x$, map the barycenter of a
+face to the standard basis vector indexed by the color of its chosen
+vertex, extending affinely on each simplex. The resulting map $g$
+takes values in the simplex in $\R^k$. If $\lambda$ lies in a face
+$F$, all colors with positive coefficient in $g(\lambda)$ come from
+vertices of $F$, because the subdivision restricts to $F$.
+Use the smallest face containing each member of a disjoint-support
+pair. All vertices of one face are adjacent to all vertices of the
+other. The two color supports are therefore disjoint. The normalized
+difference $g(\lambda^+)-g(\lambda^-)$ belongs to the unit sphere in
+the sum-zero hyperplane in $\R^k$ and is odd.
+
+The fibre is closed in the sphere. Extend each coordinate of this map
+to the whole sphere using the Tietze extension theorem, then replace
+the extension $h$ by $(h(z)-h(-z))/2$. Use a linear identification of
+the sum-zero hyperplane with $\R^{k-1}$ for this extension. The new
+map agrees with the original on the fibre; its nonzero set $V$ is
+invariant and open. The compact set $S^{m-1}\setminus V$ has image
+not containing $x$, so its image complement is a suitable $U$.
+Normalize on $f^{-1}(U)$.
+\end{proof}
+
+\begin{lemma}[Open-star gluing]\label{lem:gluing}
+If every fibre over a polyhedron $T_2$ of dimension at most $q$ is
+two-colorable, there is an odd map $S^{m-1}\to S^q$.
+If $\dim T_2\le1$, a finite subset $E\subseteq T_2$ has
+three-colorable fibres, and all other fibres are two-colorable, there
+is an odd map $S^{m-1}\to S^2$.
+\end{lemma}
+\begin{proof}
+For the first assertion take a finite cover by the neighborhoods in
+Lemma~\ref{lem:local}. Triangulate and refine until open vertex stars
+in a barycentric subdivision are small enough to lie in cover sets;
+the diameter of each star is at most twice the mesh. Vertices of that
+subdivision are indexed by faces of the preceding complex and grouped
+by their dimensions $0,\dots,q$. Two distinct vertices of the same
+group cannot lie in a common simplex, so their open stars are
+disjoint. On their union there is an odd map to $S^0$ by choosing on
+each star the map from its cover set.
+
+For the second assertion triangulate the graph with every point of
+$E$ a vertex. Choose disjoint short open stars of these vertices,
+each in its three-color neighborhood. On every incident edge cut
+at an interior point of that star sufficiently close to its vertex;
+the retained compact subgraph $L$ (after deleting the segments on
+the exceptional side of the cuts) misses $E$. Choose a sufficiently
+fine subdivision of $L$ with the cuts as vertices such that every
+closed subdivided edge lies in a two-color neighborhood. The open
+edges form a disjoint family and cover the nonvertex part of $L$.
+The exceptional stars can now be shortened, on each branch, to stop
+strictly between the cut and the next subdivided vertex, still
+covering the cuts and everything removed from $L$. If a subdivided
+edge has cuts at both ends, choose the shortened lengths less than
+half the edge length on that edge. Around each remaining vertex of
+$L$ choose a small relative open star in a two-color neighborhood
+disjoint from the shortened exceptional stars and from the other
+remaining vertex stars. Isolated vertices are covered by their
+singleton stars. Thus there are two families: disjoint vertex
+neighborhoods with maps to $S^1$ (include $S^0$ equatorially where
+needed), and disjoint open edges with maps to $S^0$.
+
+In each construction, take a partition of unity on $T_2$ subordinate
+to the unions of the families. Pull it back by $f$, and multiply each
+family's unit vector by the square root of its weight, defining
+the product to be zero where the weight vanishes. The result is a
+continuous odd map to the unit sphere of the direct sum. In the first
+case this is the join of $q+1$ copies of $S^0$; in the second it is
+$S^1*S^0\cong S^2$.
+\end{proof}
+
+\begin{lemma}[A zero-dimensional Radon set]\label{lem:constant}
+If $m\ge2$ and $t_2=0$, then $T_{m+1}$ is nonempty.
+\end{lemma}
+\begin{proof}
+The sphere is connected and a zero-dimensional finite union of
+polytopes is finite. Thus the surjection $f$ has constant value $x$.
+The positive and negative representations imply, by homogeneity,
+\[
+ \sum_i |b_i\cdot z|(p_i-x)=0,\qquad
+ \sum_i (b_i\cdot z)(p_i-x)=0 \qquad(z\in\R^m).
+\]
+Group the nonzero rows by unoriented lines, writing $b_i=s_i v_J$
+in class $J$ with $s_i\ne0$. For each class choose a point on
+$v_J^\perp$ outside all other row hyperplanes; this is possible
+because finitely many proper subspaces cannot cover $v_J^\perp$.
+Along a transverse line through that point all other terms of the
+first identity are locally affine. The jump in derivative of the
+$J$ term gives $\sum_{i\in J}|s_i|(p_i-x)=0$. Thus each class
+contains a disjoint representation. If there are at least $m+1$
+classes we are done. Otherwise rank $m$ forces exactly $m$ classes
+whose directions are independent. The signed identity now gives
+$\sum_{i\in J}s_i(p_i-x)=0$ for each $J$, and $\one^\mathsf T B=0$
+gives $\sum_{i\in J}s_i=0$. Each class has both signs and its two
+sign groups separately represent $x$. There are $2m\ge m+1$ such
+groups.
+\end{proof}
+
+\section{Dual covers and three-colorability}\label{sec:cover}
+For a polytope $Q$ with a specified list of marks spanning it by
+convex hull, its covering graph has facets as vertices, with an edge
+when the two facets together contain every mark. Equivalently their
+omission sets are disjoint. Marks may be redundant. In dimension
+at most three we will also use the covering graph with just the
+true vertices as marks.
+
+\begin{lemma}\label{lem:lowgraph}
+If $\dim P_x\le3$, a triangle-free $G_x$ is bipartite and a
+$K_4$-free $G_x$ is three-colorable.
+\end{lemma}
+\begin{proof}
+In dimension zero there is one vertex. In positive dimension
+take the polar of $P_x$ in its affine hull after translating an
+interior point to zero. Every relative facet of $P_x$ belongs to a
+coordinate-zero hyperplane, so vertices with disjoint supports
+together lie on all its relative facets. This embeds $G_x$ as a
+spanning subgraph of the polar's true-vertex covering graph.
+For a segment the graph has two vertices. For a polygon a covering
+pair requires at most four true vertices; on a triangle the graph is a
+triangle and on a quadrilateral it consists of the two opposite-edge
+pairs. These cases give both assertions.
+
+In dimension three, if a simple cycle of length $2k+1\ge5$ exists
+in the covering graph, each true vertex belongs to at least $k+1$
+of those facets, since it can be omitted only at independent cycle
+positions. The incidence graph of the $N$ true vertices and these
+$2k+1$ facets is planar (draw the spokes within the facets) and
+bipartite. Its incidence count is at most $2(N+2k+1)-4$ and at
+least $(k+1)N$, giving $(k-1)N\le4k-2$.
+For $k\ge3$ this gives $N\le5$, hence at most $2N-4\le6$
+facets by Euler's formula. For $k=2$ we have $4\le N\le6$.
+A tetrahedron has four facets. For $N=5$, the edge count is eight
+or nine by the degree lower bound and planarity. With nine edges
+the graph is $K_5$ minus an edge, the triangular bipyramid; with
+eight, the degree sequence is $(4,3,3,3,3)$ and the neighbors of the
+degree-four vertex form a four-cycle, giving a square pyramid.
+In the bipyramid a covering pair must use opposite apices, hence the
+covering graph is bipartite. In the square pyramid it consists of the
+base joined to all four sides and two edges joining opposite sides;
+it has no five-cycle. For $N=6$ equality holds in the incidence
+bound. Another facet adds one node and at least three edges,
+contradicting that bound for the augmented incidence graph.
+There are then five facets and nine edges by Euler's formula;
+the polar has $E=9$ edges and $F=6$ facets. Its facets are all
+triangles, since $2E=3F$. It is therefore the five-vertex
+simplicial triangular bipyramid.
+The primal is the triangular prism, whose covering graph is the
+disjoint union of a triangle on its lateral facets and an edge on
+its bases. Thus the ambient graph has no simple odd cycle longer
+than a triangle, which proves the bipartite assertion for $G_x$.
+
+For three colors, when $N\ge5$, planarity gives a nonadjacent
+pair of true vertices. At most one facet can contain them both,
+since the intersection of distinct facets is empty, a vertex, or
+an edge. If such a facet exists, choose a third vertex outside it;
+if it does not, choose any third vertex. No facet contains all
+three. Coloring by the first of these vertices missed by a facet
+is proper. The tetrahedron has four facets; a $K_4$-free subgraph
+on four vertices can use the same color on a nonedge and distinct
+colors on the two other vertices.
+\end{proof}
+
+Suppose $m=4$, $B$ has no zero row, and $\dim P_x=4$. The affine
+hull of $P_x$ is the whole solution space of $D\lambda=(1,x)$.
+No coordinate is identically zero there, so each is positive at
+some point of $P_x$, and their average gives a strictly positive
+$\lambda^0$. In coordinates $\lambda=\lambda^0+Bz$ the polar is
+\begin{equation}\label{eq:polar}
+ Q=\conv\{q_i:1\le i\le n\},\qquad q_i=-b_i/\lambda_i^0.
+\end{equation}
+Here $0\in\operatorname{int} Q$, since the primal is bounded
+and has $0$ in its interior in $z$-coordinates. For a primal vertex
+$z$, the corresponding polar facet contains $q_i$ exactly when
+$\lambda_i^0+b_i\cdot z=0$. Thus with all the $q_i$ as marks its
+covering graph is exactly $G_x$. An edge implies every mark is
+on the boundary. On that boundary each ray from zero contains
+only one point; if different rows of $B$ never lie on the same
+positive ray then the marks are distinct.
+
+\begin{lemma}[Omissions in an affine Gale diagram]\label{lem:omission}
+Let $H$ be the matrix of homogeneous mark columns $(1,q_i)$
+and let $W$ have columns forming a basis of $\ker H$. The facet
+omission sets are the minimal nonempty supports of vectors
+$\mu\ge0$ with $W^\mathsf T\mu=0$.
+\end{lemma}
+\begin{proof}
+The condition $W^\mathsf T\mu=0$ says $\mu$ is an evaluation
+vector of an affine function on the marks. A nonnegative affine
+function vanishes on an exposed face, or on no mark if strictly
+positive. Its nonempty positive support is minimal exactly when
+its zero set is maximal proper among faces, hence is a facet.
+Indeed every proper face lies in a facet, and strict face inclusion
+adds some true vertex, which is a mark. Conversely a facet has a
+supporting function nonnegative on the marks with precisely that
+zero set.
+\end{proof}
+
+\begin{theorem}[Type A]\label{thm:a}
+The covering graph of a four-dimensional polytope with $K\le9$
+marks is three-colorable if it has no $K_4$. This holds without
+restrictions on the number of facets or on redundant and coincident
+marks.
+\end{theorem}
+\begin{proof}
+If some three labels are not jointly contained in any facet, color
+each facet by the first of those labels it omits. Facets with the
+same color cannot cover all marks. Assume then that every triple
+is cofacial. Use the affine Gale matrix $W$ of this marked polytope,
+not the $B$ of \eqref{eq:polar}. The rank of $W$ is $K-5$.
+
+If some row of $W$ is zero, a nonnegative affine function takes
+value $1$ on that label and vanishes on all others. The polytope
+is a pyramid over the other marks in its three-dimensional base.
+The base facet is adjacent to all side facets, and the graph on the
+sides is the covering graph of the base with its inherited marks.
+It is a subgraph of the true-vertex graph studied in
+Lemma~\ref{lem:lowgraph}. It has no triangle since the base facet
+would complete a four-clique. The absence of longer simple odd
+cycles from that proof makes it bipartite, giving three colors
+including the base facet.
+
+Now assume no row is zero. For any functional nonzero on all
+rows, each sign side has at least four labels. If a sign side had
+at most three, extend it to a triple and take a facet containing
+the triple. Its nonempty omission set would lie on the opposite
+sign side, where a positive dependence is impossible by
+Lemma~\ref{lem:omission}. Hence $K\ge8$.
+On each unoriented line cancel pairs of opposite rows, retaining
+their labels as pairs and removing them only from the sign count.
+Each pair is a minimal nonnegative dependence. The residual
+positive-minus-negative count is $0$ for $K=8$ and belongs to
+$\{-1,1\}$ for $K=9$. Crossing a generic sign wall of one residual
+line changes the count by twice the number of residual rows on that
+line. Such a crossing can avoid every other wall, by choosing a
+point of the wall outside finitely many proper subspaces. Thus
+for $K=8$ there are no residual rows, yielding a four-clique of
+pairs. For $K=9$ there is at most one residual row per line.
+
+If the residual span had rank at least three, its real projective
+directions would have an ordinary line: choose an affine chart
+containing the finitely many directions and apply the following
+Sylvester--Gallai argument. Among a point and a line through other
+points not containing it, minimize the positive distance. If the
+line contains at least three points, two lie on the same closed
+ray from the perpendicular foot. Write them $U,V$ ordered outward.
+The distance from $U$ to the line through the original point and $V$
+is the original distance times $|UV|/|PV|<1$, where $P$ is the
+original point. This contradicts minimality. Thus the projective
+line contains exactly two residual directions. Choose a functional
+annihilating their span but no other residual row (the forbidden
+subspaces are proper). Small perturbations can make the signs on
+the two independent directions both positive or both negative
+while the other residual signs stay fixed. Both functionals may be
+chosen off all sign walls. This changes the count by four,
+contradicting its range. Therefore the residual span has rank at
+most two.
+
+Since $K=9$, $\rank W=4$, so there are at least two pairs. Four pairs give
+a four-clique. If there are three pairs, the three remaining
+rows have zero in their convex hull, since otherwise strict
+separation would make all their signs positive, after a small
+perturbation off all walls. A minimal positive support among these
+three labels completes a four-clique with the pairs. Exactly two
+pairs remain: their directions and the residual rank-two space
+form a direct sum, by rank four. Hence a minimal nonnegative
+dependence is either one of the two pairs, or uses only the five
+residual labels. The latter uses at least three labels, since
+there is no zero row and no pair of opposite residual rows.
+Any two such supports intersect. Use one color for each pair
+and one color for all residual supports.
+\end{proof}
+
+\section{The seven-cycle obstruction}\label{sec:c7}
+\begin{proposition}\label{prop:c7}
+A marked four-dimensional polytope with at least eight distinct
+marks has no induced seven-cycle in its covering graph.
+\end{proposition}
+\begin{proof}
+Number the seven chosen facets in cycle order, and use nonnegative
+affine slacks vanishing exactly on those facets. On any mark the
+positive support is independent in the cycle. Reorder the coordinates
+by stepping by two in the original cyclic order. In the new order
+every independent support lies in a three-coordinate cyclic window:
+independent triples in the old order have cyclic gaps $2,2,3$ in
+some order, and every independent pair extends to such a triple.
+Each window's two endpoint positions are nonadjacent in the original
+cycle; the corresponding chosen facets do not cover all marks, so
+some mark has both endpoint slacks strictly positive. Its support
+is contained in that window, which is the unique window containing
+both endpoints. Choose one witness column for each window. Denote
+the matrix of the seven columns by $M$; the column for window $i$
+has consecutive entries $a_i,b_i,c_i$ with $a_i,c_i>0$ and $b_i\ge0$.
+
+For a left-null vector $z$ of $M$ we have
+$a_i z_i+b_i z_{i+1}+c_i z_{i+2}=0$ for every $i$ modulo seven.
+Any two consecutive entries determine all the others, even if
+$b_i=0$. The left kernel has dimension at most two. Writing the
+slack map as $s(x)=Ax+b$ with $A$ a $7\times4$ matrix gives
+$M=[A\mid b]X$ for a matrix of homogeneous mark columns.
+Thus $\rank M\le5$ and in fact $\rank M=\rank[A\mid b]=5$.
+For each window, the restrictions to its first two coordinates
+of left-null vectors give an isomorphism onto $\R^2$.
+It follows that the vectors in $\operatorname{im} M$ supported
+in that window form a one-dimensional space: orthogonality to the
+left kernel imposes two independent equations on the three
+coordinates. This line is spanned by the window's witness.
+
+Every mark has a nonzero slack column: the full-column-rank matrix
+$[A\mid b]$ cannot annihilate $(x,1)$. Every slack column belongs
+to $\operatorname{im}M=\operatorname{im}[A\mid b]$, and its
+support lies in some window. By nonnegativity it is a positive
+multiple of that window's witness. If $s(x)=\lambda s(y)$, full
+column rank gives $(x,1)=\lambda(y,1)$, hence $\lambda=1$ and
+$x=y$. Thus there are at most seven distinct marks. In particular
+an extra mark cannot fill a missing middle coordinate of a witness
+when $b_i=0$.
+\end{proof}
+
+\section{The five-cycle splitting certificate}\label{sec:c5}
+\begin{proposition}\label{prop:c5}
+Suppose $m=4$, $B$ has no zero row, the polar \eqref{eq:polar}
+has $K=n\in\{8,9\}$ distinct marks, and its covering graph has an
+induced five-cycle. Then $t_2(S)\ge3$.
+\end{proposition}
+\begin{proof}
+Take five nonnegative affine facet slacks, and index them in the
+order of the complementary pentagon. A mark's positive support
+is a singleton or an edge of this pentagon, except that a priori
+it may be empty. Each edge must contain a column positive in
+both entries, since the corresponding facets are a noncovering
+pair. Select one such column per edge. The $5\times5$ determinant
+has two terms (the two assignments of each column to one of its
+endpoints), and their relative sign is the sign of a five-cycle
+permutation, which is positive. Both products are strictly positive
+up to the same overall sign. The augmented slack map is therefore
+invertible, and no mark has zero slack column. Dividing every column
+by its sum puts the points on the five open edges and the endpoints
+of a standard four-simplex, with edge marks strictly ordered by
+position. The center $0$ of \eqref{eq:polar} has normalized slack
+$y^0$ with all coordinates strictly positive. Positive normalization
+does not change signs of linear forms or ranks of homogeneous
+columns.
+
+For nonadjacent coordinates $a,b$ of the pentagon, put all marks
+using $a$ on the positive side and those using $b$ on the negative
+side. These requirements are disjoint. After deleting $a,b$, the
+remaining support graph is one isolated coordinate and one edge.
+Assign signs to the free marks on the edge in order, including its
+endpoints when free marks occur there, with at most one sign change.
+An affine function of the edge parameter has the prescribed strict
+signs: use a nonzero constant if all agree, and otherwise put a
+simple root strictly between the two consecutive marks where
+the sign changes. The values of the function at the endpoints specify
+the two linear coefficients. Use an independent coefficient for the
+isolated coordinate, of the prescribed sign if it is marked. Set the
+coefficient of $a$ equal to $L>0$, and choose the coefficient of $b$
+so that the linear functional vanishes at $y^0$. The latter coefficient
+is $-L y_a^0/y_b^0+O(1)$ as $L$ grows, with the bounded term
+fixed by the other three coefficients. Every forced positive mark
+uses $a$ and not $b$, and every forced negative mark uses $b$ and
+not $a$. For sufficiently large $L$ the separation is strict.
+In unnormalized slack coordinates this is the same sign pattern
+and passes through the true center.
+
+For a side missing coordinate $j$, examine four of its columns
+on the remaining four rows. Their edge supports lie along the
+path $P_4$ obtained by deleting $j$ from the pentagon.
+If the four columns admit a perfect matching to the four rows
+via their positive entries, each support component has as many
+columns as rows. Include isolated rows as components, with
+singletons counted as columns attached to the corresponding
+vertex. On $v$ vertices the distinct edge supports of a
+connected component form a tree of $v-1$ edges. Hence the
+component is either that tree and one singleton column or
+that tree with one edge repeated by two distinct marks.
+In the first case eliminate leaves away from the singleton;
+each expansion removes a positive pivot and eventually leaves
+the singleton's positive entry. In the second eliminate leaves
+away from the doubled edge. The remaining $2\times2$ determinant,
+up to sign, is $t_2'-t_1'$ for the two distinct edge parameters
+$0<t_1'<t_2'<1$. For a single-row component there is just the
+singleton pivot. These expansions prove nonvanishing for the
+entire positive ordered domain, not just for generic parameters.
+If no perfect matching exists, every term in the determinant
+expansion is zero. Appending the center column to a matched
+four-column minor gives a $5\times5$ determinant equal to that
+minor times $\pm y_j^0$, hence of full rank. By invertibility of
+the homogeneous slack map, the original marks of that side span
+four dimensions after centering at $0$.
+
+Here is the finite check of the required splits. The five required
+edge marks leave $K-5$ extras. With $e$ occupied endpoints, there
+are $\binom5e\binom{K-5-e+4}{4}$ placements of the extras, where
+each endpoint is used at most once and labels on each open edge
+are indexed in actual order. There is no quotient by rotation
+or reflection. The sums for $K=8,9$ are $170,450$.
+The $30$ and $40$ discarded states, respectively, are precisely
+those in which at least one of the five coordinate-zero sets has
+no four columns admitting a perfect matching on its four remaining
+rows, so it has homogeneous rank less than four and cannot be the
+marked section of a facet. All genuine layouts therefore occur
+among the remaining $140,410$ states.
+
+The program \texttt{verify\_c5\_layouts.py} loops over these
+layouts, all five choices of $\{a,b\}$, and all assignments of free
+marks to sides of size $4$ and $K-4$ in both permitted orientations.
+It imposes the bridge sign rule and tests four-column matchings
+and their component types on both sides. It counts unordered
+splits without duplication. Every eligible layout passes: the
+minimum counts are $2$ for eight marks and $4$ for nine marks.
+The loop bounds and determinant criteria above specify the finite
+check independently of the Python implementation.
+
+Finally, one certified split $I,J$ gives a vector $Bw$ whose
+entries are all nonzero and have opposite signs on the two parts
+(the possible global sign reversal from \eqref{eq:polar} merely
+swaps the parts). Both $B_I$ and $B_J$ have rank four, since
+these rows are positive scalar multiples, up to a global sign,
+of the corresponding polar vectors. The positive and negative
+entries of $Bw$, normalized, give a point in the relative interior
+of both convex hulls. To see the relative-interior claim, a
+supporting function for a proper face cannot vanish at a convex
+combination assigning strictly positive weight to every point.
+Moreover,
+\[
+ \rank D_I=|I|-4+\rank B_J=|I|,\qquad
+ \rank D_J=|J|-4+\rank B_I=|J|.
+\]
+For example, $\ker D_I$ is the space of dependencies in $\ker D$
+supported on $I$, which corresponds exactly to the kernel of $B_J$.
+One hull is a three-simplex and the other has dimension three or
+four. If both hulls are three-dimensional (so $n=8$), a separate
+observation is needed: their affine hulls in $\R^3$ are both
+$\R^3$, since $d=n-5=3$. If $n=9$, the four-dimensional hull
+fills $\R^4$ affinely. In either case a relative neighborhood
+in the three-dimensional hull lies in the intersection. Thus
+$t_2\ge3$, including when the original configuration was permitted
+to have repeated positions.
+\end{proof}
+
+\section{Long-cycle certificates}\label{sec:long}
+\begin{proposition}\label{prop:long}
+For distinct marks in a four-dimensional polytope there is no
+induced $C_9$ if $K\le9$ and no induced $P_{10}$ if $K=8,9$.
+An induced $P_{10}$ is possible at $K=7$.
+\end{proposition}
+\begin{proof}
+Write $U_i$ for the omission set of the $i$th facet in the
+proposed order. The sets are nonempty and incomparable: a
+proper containment of facet incidences would give containment of
+facets by taking convex hulls of the true vertices. Consecutive sets
+must be disjoint (also first and last for the cycle); all other
+pairs must intersect. Each $U_i$ has size at most $K-4$, since a
+facet contains four affinely independent marks. It has size at
+least two: outside the closed graph neighborhood of any one
+position in $C_9$ or $P_{10}$ there are two consecutive positions,
+and a singleton $U_i$ would have to belong to both of their
+disjoint omission sets.
+
+Take $h=4,5,6$ rows of the slack matrix. If they have at least
+$6-h$ common zeros at distinct marks, their augmented affine
+functionals lie in a space of dimension at most $h-1$. For $h=4$,
+the two homogeneous columns of the common zeros are independent
+because the marks differ; for $h=5$ there is one nonzero
+homogeneous column, and for $h=6$ the whole affine-function
+space has dimension five. The slack rows must be dependent.
+In a dependence of nonzero, entrywise nonnegative rows, nonzero
+coefficients of both signs must occur. The union of the supports
+on one sign side equals that on the other side, by equality of
+the corresponding positive linear combinations. We use this
+necessary condition, not its converse.
+
+The two exhaustive implementations in
+\texttt{verify\_long\_odd\_cycles.py} proceed as follows. One tracks
+classes of marks with identical membership histories in the rows
+already chosen. A new row splits every class with multiplicity
+$r$ into a part of size $s$ and a part of size $r-s$, for every
+$0\le s\le r$ (classes in the previous omission choose zero).
+This generates a representative of every assignment modulo label
+permutation. The other implementation considers every subset of
+the marks of the permitted size disjoint from the preceding
+row; it retains only appendings whose new bits are nondecreasing
+within each identical-history class. It produces the same
+canonical representatives without using the multiplicity-split
+generator. Both retain all individual labels including equal
+histories. At every step check all applicable pair conditions,
+then all subsets of four, five or six rows containing the new
+row. One implementation checks for equal unions by storing the
+subfamilies with a given union, the other by traversing disjoint
+submasks. Reject a prefix only when the required disjoint
+equal-union pair does not exist, or a pair or size condition fails.
+These are necessary conditions on unchanged rows, hence rejection
+cannot depend on the unassigned rows. Both implementations
+compare their sets of surviving canonical sequences. They yield
+zero sequences for $K=5,6,8,9$ for both graphs. Values $K<5$
+cannot span dimension four.
+
+For $K=7$ the remaining sequences all have triple omission sets.
+Each triple is a minimal positive dependence in the rank-two
+affine Gale diagram by Lemma~\ref{lem:omission}. All its pair
+brackets are nonzero, since a collinear pair would either already
+supply a positive dependence or force the third vector collinear,
+which also rules out a minimal triple. A sufficiently small
+perturbation can place all seven rows on distinct projective
+lines without changing the finitely many strict bracket signs
+of the required triples. Only necessity of their signs is used
+in ruling out the cycle. Cut the projective order just before
+the line of the first label, and represent the unoriented lines
+in an open half-plane in angular order. Record a sign on each
+representative. For a triple $i,j,k$ in this order, the bracket
+dependence has signs $(+,-,+)$ on the unsigned representatives.
+Thus a positive dependence requires the first and last sign
+equal and the middle opposite. Enumerate all $6!$ orders
+with the fixed first label and solve these parity equations by
+component propagation. This gives no compatible order for any
+of the three surviving $C_9$ sequences.
+
+For $P_{10}$, three of nine sequences pass the Gale filter.
+Here is one realizable witness, with zero-based mark indices:
+\begin{align*}
+ W&=\begin{pmatrix}
+ 7&0\\-8&-8\\-10&-60\\17&85\\-9&-36\\-10&-20\\13&39
+ \end{pmatrix},\\
+ (U_i)_{\rm masks}&=(112,14,97,28,67,44,82,41,70,25).
+\end{align*}
+Bit $j$ signifies omission of label $j$. The displayed rows
+sum to zero, every pair is independent, and for each mask the
+three cyclic brackets on its rows are nonzero and of the same
+sign, giving the required positive dependence. Form homogeneous
+mark columns from a basis of $\ker W^\mathsf T$ beginning with
+the all-ones row. The marks span dimension four by basis rank
+and are distinct: if columns $i,j$ coincided, $e_i-e_j$ would
+be in the column space of $W$, whereas a functional annihilating
+the other five rows must vanish identically. Each triple in the
+list is a facet omission by Lemma~\ref{lem:omission}, and checking
+the bitwise intersections gives exactly the induced path.
+\end{proof}
+An induced odd cycle of length at least eleven contains an induced
+$P_{10}$ on ten consecutive vertices. Proposition~\ref{prop:long}
+is used to exclude these cycles only for $K=8,9$. It is not used
+to claim that a seven-mark covering graph cannot have this path.
+
+\section{Contractions and small dimensions}\label{sec:small}
+\begin{lemma}\label{lem:contract}
+For $m\ge1$ one can delete any zero Gale row, or replace any
+class of positive-proportional nonzero Gale rows by a single labelled
+point. These operations preserve every $T_r$ for $r\ge2$ and
+decrease $d$ by exactly the number of labels removed. Thus
+\eqref{eq:cascade} is unchanged. Coincident point positions
+created by replacement are retained as separate labels.
+\end{lemma}
+\begin{proof}
+A zero row at label $i$ means that the evaluation vector $e_i$
+belongs to the row space of $D$. Its affine function vanishes at
+every other point and equals one at $p_i$. This exhibits an affine
+pyramid: the other points span a hyperplane, by the full initial
+span. In two disjoint convex representations of the same $x$,
+the value of the function must be zero since at least one
+representation omits $i$. Then no representation of $x$ can
+use $i$ with positive coefficient. Deleting it preserves all
+$T_r$ for $r\ge2$.
+
+For a class $J$ write $b_i=\rho_i b_J$ with $\rho_i>0$ and
+replace it by
+\[
+ p_J=\frac{\sum_{i\in J}\rho_i p_i}{\sum_{i\in J}\rho_i}.
+\]
+All vectors supported in $J$ and orthogonal to $\rho$ belong to
+the row space of $D$. Such vectors are spanned by vectors
+supported on a pair, with one positive and one negative entry.
+For each pair function, a strictly positive value at a common
+point would force every representation to use its unique
+positive label, contradicting disjointness. A negative value
+would force the unique negative label in the same way. Thus
+the function vanishes at all $x\in T_2$, and in every
+representation of such $x$ the weights in $J$ are proportional
+to $\rho$. Each representation either uses the whole class
+with that ratio or uses none of it. Compressing and lifting
+these weights preserves disjoint representability for each $r\ge2$;
+in the lift the new label is replaced in only the part using it.
+This holds even when $p_J=p_k$ for a label $k\notin J$, since the
+two labels remain independent choices.
+
+All points of the contracted configuration lie in the common
+zero set of $|J|-1$ independent affine pair functions, because
+outside $J$ the functions vanish and at $p_J$ their weighted sums
+vanish. The zero set is nonempty, so the linear parts of the
+independent functions are independent. Its dimension is
+$d-(|J|-1)$. Conversely, adjoining the old points raises the
+dimension by at most $|J|-1$: the vectors $p_i-p_J$ have a
+nontrivial positive linear relation. Thus the new affine dimension
+has the asserted value. In both operations $m$ is preserved,
+$t_1$ decreases by the number of labels removed, and the deleted
+tail terms $t_r+1$ are zero (there are not that many disjoint
+representations in the contracted list). This proves equivalence
+of the two inequalities.
+\end{proof}
+
+\begin{lemma}\label{lem:small}
+For $n=d+5$ the cascade inequality holds for all labelled
+configurations of affine dimension $d\le2$, allowing repetitions.
+\end{lemma}
+\begin{proof}
+If $d=0$, each label is a separate representation of the unique
+point. On a line the result holds for any number of labels:
+choose a median position with $l$ labels strictly to the left,
+$r$ strictly to the right, and $s$ at that position, so both $l,r$
+are at most half the total. There are $s+\min(l,r)$ disjoint
+groups representing the median (singletons and left--right pairs).
+Assume $r\ge l$ after reflection if needed. There are at least
+$r$ labels on the left or at the median, so pair the $r$ right
+labels with distinct such labels. These pairs share an interval
+of positive length when $r>0$, from the median to the nearest
+right label. The total of the lower bounds for the number of
+nonempty $T_j$ and the number of one-dimensional $T_j$ is
+$s+\min(l,r)+\max(l,r)=n$.
+
+Consider seven labels spanning a plane. We first show $T_3$ is
+nonempty with a short affine Tverberg argument~\cite{tverberg1966}. For each label
+$i$ form the three vectors $u_j\otimes(1,p_i)$ in $\R^6$,
+where $u_1=(1,0)$, $u_2=(0,1)$ and $u_3=(-1,-1)$.
+The convex hull of each triple contains zero. There is a choice
+of one vector from each of the seven triples whose convex hull
+also contains zero. To prove this last statement, minimize the
+distance to zero among the convex hulls of all choices. If the
+closest point $y$ is nonzero, it lies on the supporting face cut
+out by $y\cdot v=\|y\|^2$. It is a convex combination of at
+most six selected vectors on that face: a convex combination
+of more than six can be shortened by varying its coefficients
+along an affine dependence in the hyperplane until one
+coefficient vanishes. Some triple is missing among those six.
+That triple contains a vector $v$ with $y\cdot v\le0$, and
+replacing the unused choice from it by $v$ gives a hull containing
+the segment from $y$ to $v$. This segment decreases the distance,
+a contradiction. The resulting convex combination of tensor
+vectors equal to zero says that the three weighted homogeneous
+sums, grouped by $j$, are equal. Their first coordinates are
+equal and sum to one. Normalization shows they represent a
+common point with three disjoint groups.
+
+If $t_2=2$, this already suffices for \eqref{eq:cascade}.
+If $t_2=0$, Lemma~\ref{lem:constant} gives $T_5\ne\varnothing$,
+which suffices by nesting. It remains to show, when $t_2=1$,
+that either $T_3$ contains a segment of positive length or
+$T_4$ is nonempty.
+
+First suppose four labelled locations form a strict convex
+quadrilateral. Its diagonals intersect in their relative interiors
+at $x$. For each diagonal let its eligible labels be those among
+the three unused labels off its line. If we can add a different
+eligible label to each diagonal, the resulting two triangles
+have an area of overlap: near $x$ the interior side of each
+triangle is an open half-plane bounded by its diagonal, and
+the two nonparallel inward half-planes meet in a nonempty open
+sector. This contradicts $t_2=1$. The failure of distinct choices
+means one eligible set is empty or both are the same singleton
+(as follows by first choosing from a singleton if present).
+If both are the same singleton, the two other unused labels lie
+at $x$ and give two singleton representations in addition to
+the diagonals, proving $x\in T_4$. If one set is empty, there
+are five labels on that diagonal line and two others on opposite
+sides. Use the latter pair's intersection with the line as a
+sixth, virtual line label. Among six ordered line labels $a_1,\ldots,a_6$
+the intervals $[a_1,a_6],[a_2,a_5],[a_3,a_4]$ share
+$[a_3,a_4]$. If $a_3=a_4$, the outer two pairs and the
+two central singletons instead give four disjoint representations.
+Replacing a virtual label in one group by its two originals
+preserves all common points. This proves the desired alternative.
+
+If no four locations form a strict convex quadrilateral, the
+convex hull is a triangle. Fix one label at each apex and call the
+other four labels spare. If one spare label is strictly interior
+and the four spare locations are not collinear, some nondegenerate
+triangle of spare labels uses that interior point as a vertex.
+Its interior meets the hull interior, giving $t_2=2$. If the
+four are collinear on a line through an apex, their strict interior
+point forces the other two apices to lie on opposite sides of
+the line. Use their segment's intersection with the line as a
+sixth line label, along with the four spare labels and the apex
+label. The preceding six-label interval argument applies.
+
+If the four spare labels lie on a line not through an apex, two
+of the apices are on the same side. Order the spare labels
+$a_1,\ldots,a_4$ along the line. If $a_2<a_3$, the pairs
+$(a_1,a_4)$ and $(a_2,a_3)$ share a positive-length interval;
+cone each pair to a different one of the two same-side apices.
+Near an interior point of the common interval, both triangles
+contain small pieces of the same open half-plane, giving area
+overlap. If $a_2=a_3$, the two middle singletons, the pair of
+outer spare labels, and the original apex triangle give $T_4$.
+This completes the cases with a strict interior spare mark.
+
+In the remaining case all labels lie on the boundary. Spare
+marks in the relative interiors of two different hull edges,
+together with the two noncommon apices of those edges, would
+form a strict convex quadrilateral. Thus the list is a labelled
+affine join of the line list on one edge (including its apices)
+and the zero-dimensional list of copies of the opposite apex.
+For completeness, in an affine join of two disjointly labelled
+configurations $A,C$, every point with positive mass on both
+sides has its two masses and its two normalized points uniquely
+determined. It admits $r$ disjoint representations exactly when
+each normalized point does, since one can combine the $r$ groups
+on the two sides with the specified masses. On the boundary
+mass $0$ or $1$, only the corresponding component matters.
+Consequently $T_r(A*C)$ consists of the two $T_r$ sets and all
+segments between them; using their finite polytopal decompositions
+and affine independence gives $t_r(A*C)+1=(t_r(A)+1)+(t_r(C)+1)$,
+also when one set is empty. The zero- and one-dimensional
+inequalities add, proving the planar boundary case.
+\end{proof}
+
+\section{Proof of the cascade inequalities}\label{sec:assembly}
+We use the Borsuk--Ulam theorem in the form that no continuous
+odd map $S^j\to S^{j-1}$ exists (the inclusion into $\R^j$
+would give an odd map with a zero).
+
+For $n=d+4$, $m=3$. If $t_2\ge2$ then the first two terms
+of \eqref{eq:cascade} suffice. If $t_2=0$,
+Lemma~\ref{lem:constant} gives $T_4\ne\varnothing$, which
+also suffices. The remaining case is $t_2=1$. Unless $T_3$
+is nonempty, every $G_x$ is triangle-free and hence bipartite
+by Lemma~\ref{lem:lowgraph}. The first part of
+Lemma~\ref{lem:gluing} gives an odd map $S^2\to S^1$, impossible.
+So $T_3$ is nonempty and the first three terms suffice. The
+surjection $f$ ensures $T_2$ is nonempty throughout. No finite
+certificate is used.
+
+For $(d,n)=(3,8),(4,9)$, $m=4$. Apply
+Lemma~\ref{lem:contract} repeatedly to zero rows and positive
+rays until no such operation remains. If at most seven labels
+remain, their affine dimension is at most two and
+Lemma~\ref{lem:small} applies. This includes every contraction
+branch that reaches seven or fewer marks, with no assumption
+of distinct point positions. Otherwise the reduced list has
+eight or nine labels. In a full-dimensional fibre, the polar
+marks of any fibre containing an edge are distinct and on the
+boundary by \eqref{eq:polar} and the ray argument following it.
+
+If $t_2\ge3$, the first two terms suffice. If $t_2=0$,
+Lemma~\ref{lem:constant} gives $T_5\ne\varnothing$.
+In every case $T_5\ne\varnothing$ suffices by nesting.
+For $t_2\in\{1,2\}$ and $T_5=\varnothing$, failure of
+\eqref{eq:cascade} requires
+\[
+ (t_2+1)+(t_3+1)+(t_4+1)\le3.
+\]
+If $t_4\ge0$, nesting gives at least $2+1+1=4$,
+so the only possible failure profiles are
+\[
+ (t_2,t_3,t_4)=(1,-1,-1),\quad(2,-1,-1),\quad(1,0,-1).
+\]
+
+First fix $t_2\le2$ and $x\in T_2\setminus T_3$. Then $G_x$
+is triangle-free. If the fibre has dimension at most three,
+it is bipartite by Lemma~\ref{lem:lowgraph}. Otherwise, if it
+were nonbipartite, a shortest odd cycle would be induced and of
+length at least five: any chord divides a cycle into two cycles,
+one of them odd and shorter. In the polar covering graph a
+five-cycle contradicts Proposition~\ref{prop:c5}, a seven-cycle
+contradicts Proposition~\ref{prop:c7}, a nine-cycle contradicts
+Proposition~\ref{prop:long}, and a longer induced odd cycle
+contains the excluded $P_{10}$. Thus this graph is bipartite at
+every $x\notin T_3$. This is the Type B exclusion.
+
+If $T_3$ is empty, the first part of Lemma~\ref{lem:gluing} with
+$q=2$ gives an odd map $S^3\to S^2$, excluding the first two
+failure profiles. In the last profile, $T_3$ is finite and
+$T_4$ is empty. For each $x\in T_3$ the $K_4$-free graph
+$G_x$ is three-colorable by Lemma~\ref{lem:lowgraph} or
+Theorem~\ref{thm:a} applied to \eqref{eq:polar}. On the
+complement the Type B exclusion just established gives two
+colors. The second part of Lemma~\ref{lem:gluing} now gives an
+odd map $S^3\to S^1*S^0\cong S^2$, the same contradiction.
+This proves Theorem~\ref{thm:main}; the gluing uses neither a
+Stein quotient nor a lifted covering tree.
+
+\appendix
+\section{Reproducibility}\label{sec:repro}
+The directory accompanying the manuscript has exactly the following
+six files:
+\begin{verbatim}
+kalai_cascade_cert/
+    verify_c5_layouts.py
+    verify_long_odd_cycles.py
+    verify_all.py
+    README.md
+    expected_output.txt
+    SHA256SUMS.txt
+\end{verbatim}
+Run \verb|python verify_all.py| in this directory without \texttt{-O}. The recorded reference run used CPython 3.12.16
+on Linux x86\_64; the package requires Python 3.10 or later and
+no third-party libraries. The program first audits the source AST:
+the only nonlocal imports are \texttt{ast}, \texttt{collections},
+\texttt{functools}, \texttt{itertools}, \texttt{pathlib},
+\texttt{platform}, \texttt{sys}, and \texttt{time}.
+It rejects floating-point and complex literals, true division
+and float/complex conversion calls. The two mathematical
+checks use integer and Boolean operations. Timing uses integer
+nanoseconds and does not enter any test. No layout, surviving
+sequence, or witness is read from disk or substituted for
+enumeration. An isolated run with
+\texttt{python -E -s -S -B verify\_all.py} also returned exit
+status zero. It reproduced the counts and the explicit Gale witness.
+
+The finite computations used in the proof are precisely the
+five-cycle splitting check and the long-graph exclusion.
+The $n=d+4$ proof, contraction and repeated-label cases,
+Type A, the rank-five seven-cycle obstruction, and the
+open-star gluing argument are mathematical arguments without
+enumeration. The gluing for $(3,8),(4,9)$ invokes the two finite
+checks through the Type B exclusion. The scripts do not verify
+those theoretical steps. In particular the count of three
+survivors for $P_{10}/K=7$ neither counts geometric
+realizations nor asserts that the path is impossible there.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lrr@{\hspace{1.6em}}l@{}}
+\toprule
+Graph and marks & States & Support survivors & Final result\\
+\midrule
+$C_5,\ K=8$  & 170  & 140 & $140/140$ pass; min.\ $2$ splits\\
+$C_5,\ K=9$  & 450  & 410 & $410/410$ pass; min.\ $4$ splits\\
+$C_9,\ K=5$  & 2    & 0   & $0$ solutions\\
+$C_9,\ K=6$  & 12   & 0   & $0$ solutions\\
+$C_9,\ K=7$  & 2548 & 3   & $0$ solutions\\
+$C_9,\ K=8$  & 1950 & 0   & $0$ solutions\\
+$C_9,\ K=9$  & 5838 & 0   & $0$ solutions\\
+$P_{10},\ K=5$ & 2    & 0 & $0$ solutions\\
+$P_{10},\ K=6$ & 12   & 0 & $0$ solutions\\
+$P_{10},\ K=7$ & 6914 & 9 & $3$ solutions\\
+$P_{10},\ K=8$ & 1976 & 0 & $0$ solutions\\
+$P_{10},\ K=9$ & 5862 & 0 & $0$ solutions\\
+\bottomrule
+\end{tabular}
+\caption{Deterministic finite-check output. For $C_5$, States
+counts layouts before the facet-rank filter. For the other graphs it
+counts recursion visits across both generators plus the tested
+projective orders; Support survivors precedes the rank-two
+Gale filter for $K=7$.}\label{tab:repro}
+\end{table}
+
+In the archived reference run, the five-cycle module took
+$0.486783079$ s, the long-graph module took $1.815381997$ s,
+and the total (including the AST audit) was $2.319621839$ s.
+The clean isolated rerun for this manuscript took $2.246093936$ s
+with the same Python version. Both implementations agreed on
+every long-graph support set. The elapsed times and the
+interpreter's minor or patch version may differ; on the same
+CPython/Linux x86\_64 setup those are the only variable printed
+fields. On other platforms the interpreter/build banner can
+also differ. All counts and the printed witness reproduce
+deterministically. See Table~\ref{tab:repro} and
+\texttt{expected\_output.txt}.
+
+\noindent\begin{minipage}{\linewidth}
+\paragraph{SHA-256 of the six files.}
+The first five digests are in the supplied manifest. The last
+line gives the manifest's own digest (not included in itself).
+\begin{footnotesize}
+\begin{verbatim}
+verify_c5_layouts.py       6ac8ac311c0b43588988e73cebb0390e31d7bb211c79c0be7f3c34b9977accc1
+verify_long_odd_cycles.py  d92dac2d68a178c6aad8a2a6eb8ec08dfad92df1b2b1631a7c04082a6e3af294
+verify_all.py              0228bb8197ed689d9f500475181e9266fa20940235a0ee087cfe5c273bcd46f4
+README.md                  3113b02b039105f6410788cc84f17bd2cfe0a2156700e4b53310b141230892a0
+expected_output.txt        4912d6ea52893cbf0ba75f4aa44a354d74a23588d98ac8b2cdfa2b02f54e7d7f
+SHA256SUMS.txt             8373393676641eea768a7197ea74a8338dd52094f2b568723dc89efd3698143e
+\end{verbatim}
+\end{footnotesize}
+\end{minipage}
+
+\begin{thebibliography}{9}
+\bibitem{kalai1984}
+G.~Kalai, \emph{Intersection patterns of convex sets},
+Israel J. Math. \textbf{48} (1984), nos.~2--3, 161--174,
+\href{https://doi.org/10.1007/BF02761162}{doi:10.1007/BF02761162}.
+
+\bibitem{tverberg1966}
+H.~Tverberg, \emph{A generalization of Radon's theorem},
+J. London Math. Soc. \textbf{41} (1966), no.~1, 123--128,
+\href{https://doi.org/10.1112/jlms/s1-41.1.123}{doi:10.1112/jlms/s1-41.1.123}.
+\bibitem{baranykalai}
+I.~B\'ar\'any and G.~Kalai,
+\emph{Helly-type problems},
+Bull. Amer. Math. Soc. \textbf{59} (2022), no.~4,
+\href{https://arxiv.org/abs/2108.08804}{arXiv:2108.08804}.
+
+\bibitem{soberon}
+P.~Sober\'on, \emph{Tverberg cores and Kalai's cascade conjecture},
+\href{https://arxiv.org/abs/2605.21305v2}{arXiv:2605.21305v2}, 2026.
+\end{thebibliography}
+\end{document}
